@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS student_db
+    CHARACTER SET utf8mb4;
+
+USE student_db;
+
+CREATE TABLE IF NOT EXISTS qa_history_practice (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    question TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
