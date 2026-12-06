@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI 学习助手</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f2f2f7;
+            color: #1c1c1e;
+            font-family: -apple-system, BlinkMacSystemFont,
+                "Segoe UI", "Microsoft YaHei", sans-serif;
+        }
+
+        main {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 52px 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e5efff;
+            color: #0066dd;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        h1 {
+            margin: 16px 0 10px;
+            font-size: 34px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            margin: 0 0 28px;
+            color: #6e6e73;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .card {
+            margin-bottom: 20px;
+            padding: 24px;
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            border-radius: 22px;
+            box-shadow: 0 5px 24px rgba(0, 0, 0, 0.035);
+        }
+
+        label, h2 {
+            display: block;
+            margin: 0 0 14px;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 120px;
+            padding: 16px;
+            border: 1px solid #e5e5ea;
+            border-radius: 14px;
+            background: #fafafa;
+            color: #1c1c1e;
+            font: inherit;
+            font-size: 16px;
+            line-height: 1.6;
+            resize: vertical;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #007aff;
+            box-shadow: 0 0 0 4px rgba(0, 122, 255, .1);
+        }
+
+        textarea::placeholder {
+            color: #98989d;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .hint {
+            color: #8e8e93;
+            font-size: 12px;
+        }
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 12px;
+            background: #007aff;
+            color: white;
+            font: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s, transform .15s;
+        }
+
+        button:hover {
+            background: #0068dc;
+        }
+
+        button:active {
+            transform: scale(.97);
+        }
+
+        button:disabled {
+            opacity: .65;
+            cursor: wait;
+        }
+
+        button:focus-visible {
+            outline: 3px solid #80baff;
+            outline-offset: 3px;
+        }
+
+        .answer {
+            min-height: 70px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.85;
+            font-size: 15px;
+        }
+
+        .muted {
+            color: #8e8e93;
+        }
+
+        .error {
+            color: #c62828;
+        }
+
+        details summary {
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .sources {
+            margin-top: 16px;
+        }
+
+        .source {
+            padding: 14px 16px;
+            margin-top: 10px;
+            border-radius: 12px;
+            background: #f5f5f9;
+        }
+
+        .source-title {
+            margin-bottom: 6px;
+            color: #007aff;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .source-text {
+            color: #55555c;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .spinner {
+            width: 15px;
+            height: 15px;
+            border: 2px solid rgba(255, 255, 255, .4);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+        }
+
+        .spinner[hidden] {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            color: #8e8e93;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 30px 16px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .actions {
+                align-items: stretch;
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    
+/* iOS-inspired visual refresh: existing IDs and scripts preserved */
+:root { color-scheme: light; --blue: #007aff; --ink: #1d2433; --muted: #687386; }
+body {
+    background: radial-gradient(ellipse at 12% 0%, #e7efff 0, transparent 42%),
+                radial-gradient(ellipse at 95% 15%, #eaf5f6 0, transparent 38%), #f4f5f8;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+main { max-width: 840px; padding: 52px 24px 32px; }
+header { padding: 8px 4px 10px; }
+.badge { background: #ffffffba; border: 1px solid #fff; color: #42618c; padding: 7px 13px; font-size: 12px; letter-spacing: .6px; }
+h1 { font-size: clamp(30px, 5vw, 40px); font-weight: 700; letter-spacing: -1.4px; margin: 18px 0 10px; }
+.subtitle { color: var(--muted); margin-bottom: 24px; }
+.card { background: #ffffffed; border: 1px solid #fff; border-radius: 24px; padding: 26px; margin-bottom: 18px; box-shadow: 0 8px 30px #24365b06, 0 1px 3px #24365b06; }
+h2, label { font-size: 16px; letter-spacing: -.2px; }
+.hint { color: #687386; line-height: 1.7; }
+p.hint { margin-top: -3px; margin-bottom: 20px; }
+textarea { background: #f7f8fb; border: 1px solid #e7eaf0; border-radius: 16px; padding: 17px; min-height: 138px; }
+textarea:focus { background: white; border-color: #72b1ff; box-shadow: 0 0 0 4px #007aff10; }
+textarea::placeholder { color: #778194; }
+button { border-radius: 13px; padding: 12px 20px; box-shadow: 0 3px 9px #007aff16; }
+#ask-button { background: linear-gradient(180deg, #1687ff, #0072ec); }
+#upload-button, #copy-answer, #refresh-history { background: #edf4ff; color: #0066cf; box-shadow: none; }
+#upload-button:hover, #copy-answer:hover, #refresh-history:hover { background: #dfecff; }
+button:disabled { opacity: .5; transform: none; }
+#document-file { width: 100%; color: #687386; font: inherit; font-size: 13px; border: 1px dashed #ced8e6; border-radius: 14px; padding: 12px; background: #f8faff; }
+#document-file::file-selector-button { border: 0; border-radius: 9px; padding: 9px 12px; margin-right: 12px; background: #e7eef9; color: #305581; cursor: pointer; font: inherit; }
+#upload-status { overflow-wrap: anywhere; }
+#answer { line-height: 1.95; }
+.muted { color: #758094; }
+.error { color: #c62828; }
+#timing:empty, #copy-status:empty { display: none; }
+#timing:not(:empty) { display: inline-block; background: #f0f5fb; padding: 5px 10px; border-radius: 8px; margin-top: 0; font-size: 11px; }
+details summary { color: #43516a; font-size: 14px; }
+details[open] summary { padding-bottom: 14px; border-bottom: 1px solid #eef1f5; }
+.source { border-radius: 14px; padding: 16px 18px; background: #f6f8fc; border: 1px solid #edf0f6; }
+.source-title { color: #365d91; font-size: 13px; font-weight: 600; line-height: 1.7; overflow-wrap: anywhere; }
+.source-text { color: #4c586c; line-height: 1.85; }
+#history-list { margin-top: 16px; font-size: 14px; color: #687386; }
+#history-list .source + .source { margin-top: 12px; }
+footer { padding: 14px 0 10px; color: #748096; }
+@media (max-width: 480px) {
+    main { padding: 28px 14px 20px; }
+    .card { padding: 20px; border-radius: 20px; }
+    .actions { gap: 12px; }
+    .actions button { width: 100%; }
+    #document-file { font-size: 12px; }
+}
+    </style>
+</head>
+
+<body>
+<main>
+    <header>
+        <span class="badge">你的专属学习空间</span>
+        <h1>AI 学习助手</h1>
+        <p class="subtitle">把问题交给助手，从学习资料中寻找答案。</p>
+    </header>
+
+<section class="card">
+    <h2>上传学习资料</h2>
+
+    <p class="hint">
+       支持 UTF-8 TXT 和文字版 PDF，最大 5 MB，PDF 最多 20 页。
+       上传成功后替换当前资料，并保存供下次启动使用。
+    </p>
+
+    <label for="document-file">选择资料文件</label>
+    <input
+        id="document-file"
+        type="file"
+        accept=".txt,.pdf"
+    >
+
+    <div class="actions">
+        <span id="upload-status" class="hint" role="status">
+            尚未上传新资料
+        </span>
+
+        <button
+            id="upload-button"
+            type="button"
+            onclick="uploadDocument()"
+        >
+            上传资料
+        </button>
+    </div>
+</section>
+    <form id="ask-form" class="card">
+    <label for="question">今天想了解什么？</label>
+
+    <textarea
+        id="question"
+        maxlength="2000"
+        placeholder="例如：不能来上课怎么办？"
+        required
+    ></textarea>
+
+    <div class="actions">
+        <span class="hint">
+            每次提问独立处理 ·
+            <span id="question-count">0</span>/2000 字符
+        </span>
+
+        <button id="ask-button" type="submit">
+            <span id="spinner" class="spinner" hidden></span>
+            <span id="button-text">开始提问 ↗</span>
+        </button>
+    </div>
+</form>
+
+    <section class="card">
+        <h2>解答</h2>
+        <p id="timing" class="hint"></p>
+        <div
+            id="answer"
+            class="answer muted"
+            role="status"
+            aria-live="polite"
+               >答案会显示在这里，试着提出你的第一个问题。</div>
+
+        <div class="actions">
+            <button id="copy-answer" type="button">复制回答</button>
+            <span id="copy-status" class="hint" role="status"></span>
+        </div>
+    </section>
+
+    <details id="source-panel" class="card">
+        <summary>检索到的参考资料</summary>
+        <div id="sources" class="sources">
+            <p class="hint">提问后可查看相关原文。</p>
+        </div>
+    </details>
+
+    <section class="card">
+    <h2>最近问答</h2>
+
+    <button id="refresh-history" type="button">
+        刷新历史
+    </button>
+
+    <div id="history-list" aria-live="polite">
+        正在加载历史记录…
+    </div>
+</section>
+    <footer>AI 回答可能存在偏差，请结合参考原文核对。</footer>
+</main>
+
+<script>
+    const form = document.getElementById("ask-form");
+    const questionInput = document.getElementById("question");
+    const questionCount = document.getElementById("question-count");
+
+function updateQuestionCount() {
+    questionCount.textContent = questionInput.value.length;
+}
+
+questionInput.addEventListener("input", updateQuestionCount);
+
+updateQuestionCount();
+    questionInput.addEventListener("keydown", function (event) {
+    // 使用中文输入法选字时，不触发提交
+    if (event.isComposing) return;
+
+    if (event.ctrlKey && event.key === "Enter") {
+        event.preventDefault();
+        form.requestSubmit();
+    }
+});
+    const answerBox = document.getElementById("answer");
+    const sourcesBox = document.getElementById("sources");
+    const button = document.getElementById("ask-button");
+    const buttonText = document.getElementById("button-text");
+    const spinner = document.getElementById("spinner");
+    const copyButton = document.getElementById("copy-answer");
+const copyStatus = document.getElementById("copy-status");
+
+copyButton.addEventListener("click", async function () {
+    copyStatus.textContent = "";
+
+    // 只有成功显示的回答才允许复制
+    if (
+        answerBox.classList.contains("muted") ||
+        answerBox.classList.contains("error") ||
+        !answerBox.textContent.trim()
+    ) {
+        copyStatus.textContent = "请先完成一次提问。";
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(answerBox.textContent);
+        copyStatus.textContent = "回答已复制。";
+    } catch (error) {
+        copyStatus.textContent = "复制失败，请手动选中文字复制。";
+    }
+});
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        if (button.disabled) return;
+
+        const question = questionInput.value.trim();
+
+        if (!question) {
+            answerBox.className = "answer error";
+            answerBox.textContent = "请先输入问题，不能只输入空格。";
+            questionInput.focus();
+            return;
+        }
+
+        button.disabled = true;
+        spinner.hidden = false;
+        buttonText.textContent = "思考中…";
+        answerBox.className = "answer muted";
+        answerBox.textContent = "正在查找相关资料并整理回答，请稍等…";
+        document.getElementById("timing").textContent = "";
+        answerBox.setAttribute("aria-busy", "true");
+        sourcesBox.replaceChildren();
+        sourcesBox.textContent = "正在检索…";
+
+        try {
+            const response = await fetch("/ask", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ question })
+            });
+
+            const data = await response.json().catch(() => null);
+
+            if (!response.ok) {
+                const message =
+                    data && typeof data.detail === "string"
+                        ? data.detail
+                        : `请求失败，状态码：${response.status}`;
+
+                throw new Error(message);
+            }
+
+            if (!data || typeof data.answer !== "string") {
+                throw new Error("没有收到有效回答，请稍后重试。");
+            }
+
+            answerBox.className = "answer";
+            answerBox.textContent = data.answer;
+            const timingBox = document.getElementById("timing");
+
+            if (data.timing) {
+                timingBox.textContent =
+                    `检索 ${data.timing.retrieval_seconds} 秒 · ` +
+                    `生成 ${data.timing.generation_seconds} 秒 · ` +
+                    `合计 ${data.timing.total_seconds} 秒`;
+            }
+            sourcesBox.replaceChildren();
+
+            const sources = Array.isArray(data.sources)
+                ? data.sources
+                : [];
+
+            if (sources.length === 0) {
+                sourcesBox.textContent = "本次没有返回参考资料。";
+            }
+
+            sources.forEach(function (source) {
+                const item = document.createElement("div");
+                item.className = "source";
+
+                const title = document.createElement("div");
+                title.className = "source-title";
+                const similarityText =
+                typeof source.similarity === "number"
+                ? source.similarity.toFixed(3)
+                : "暂无";
+
+title.textContent =
+    `段落 ${source.paragraph_id} · 相似度 ${similarityText}`;
+
+                const text = document.createElement("div");
+                text.className = "source-text";
+                text.textContent = source.text;
+
+                item.append(title, text);
+                sourcesBox.appendChild(item);
+            });
+            } catch (error) {
+    answerBox.className = "answer error";
+    answerBox.textContent = error.message;
+    sourcesBox.textContent = "本次请求未完成。";
+
+    document.getElementById("timing").textContent = "";
+} finally {
+            button.disabled = false;
+            spinner.hidden = true;
+            buttonText.textContent = "开始提问 ↗";
+            answerBox.setAttribute("aria-busy", "false");
+        }
+    });
+            async function uploadDocument() {
+    const fileInput = document.getElementById("document-file");
+    const status = document.getElementById("upload-status");
+    const uploadButton = document.getElementById("upload-button");
+    const askButton = document.getElementById("ask-button");
+
+    // 问答或上传正在进行时，不同时更新资料
+    if (uploadButton.disabled || askButton.disabled) {
+        status.textContent = "请等待当前操作完成。";
+        return;
+    }
+
+    const file = fileInput.files[0];
+
+    if (!file) {
+        status.textContent = "请先选择一个文件。";
+        return;
+    }
+
+     const filename = file.name.toLowerCase();
+
+    if (!filename.endsWith(".txt") && !filename.endsWith(".pdf")) {
+        status.textContent = "目前只支持 TXT 或 PDF 文件。";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        status.textContent = "文件不能超过 5 MB。";
+        return;
+    }
+
+    // 把选中的文件放进上传表单
+    const formData = new FormData();
+    formData.append("file", file);
+
+    uploadButton.disabled = true;
+    askButton.disabled = true;
+    uploadButton.textContent = "上传中…";
+    status.textContent = "正在上传并处理资料，请稍等。";
+
+    try {
+        const response = await fetch("/documents/upload", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json().catch(() => null);
+
+        if (!response.ok) {
+            throw new Error(
+                data && typeof data.detail === "string"
+                    ? data.detail
+                    : `上传失败，状态码：${response.status}`
+            );
+        }
+
+        if (!data) {
+            throw new Error("没有收到有效的上传结果。");
+        }
+
+        status.textContent =
+            `已上传：${data.filename}，共 ${data.chunk_count} 段资料。`;
+
+        // 清除旧资料对应的回答，避免混淆
+        document.getElementById("answer").className = "answer muted";
+        document.getElementById("answer").textContent =
+            "新资料已准备好，可以开始提问。";
+
+        document.getElementById("sources").textContent =
+            "提问后将显示新资料中的相关原文。";
+    document.getElementById("timing").textContent = "";
+    } catch (error) {
+        status.textContent = error.message;
+    } finally {
+        uploadButton.disabled = false;
+        askButton.disabled = false;
+        uploadButton.textContent = "上传资料";
+    }
+}
+        async function loadDocumentInfo() {
+    const status = document.getElementById("upload-status");
+
+    try {
+        const response = await fetch("/documents/current");
+
+        if (!response.ok) {
+            throw new Error("读取资料信息失败");
+        }
+
+        const data = await response.json();
+
+        if (data.filename) {
+            status.textContent =
+                `当前资料：${data.filename}，共 ${data.chunk_count} 段`;
+        } else {
+            status.textContent =
+                "当前资料名称尚未记录，重新上传后会显示。";
+        }
+    } catch (error) {
+        status.textContent = "暂时无法读取资料信息，请稍后刷新。";
+    }
+}
+
+// 页面打开时，自动查询当前资料
+loadDocumentInfo();
+    const historyList = document.getElementById("history-list");
+const refreshHistoryButton =
+    document.getElementById("refresh-history");
+
+async function loadHistory() {
+    refreshHistoryButton.disabled = true;
+    historyList.textContent = "正在加载历史记录…";
+
+    try {
+        const response = await fetch("/history");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                typeof data.detail === "string"
+                    ? data.detail
+                    : "读取历史失败"
+            );
+        }
+
+        if (!Array.isArray(data.items)) {
+            throw new Error("历史记录格式不正确");
+        }
+
+        historyList.replaceChildren();
+
+        if (data.items.length === 0) {
+            historyList.textContent = "暂时没有问答记录。";
+            return;
+        }
+
+        for (const record of data.items) {
+            const item = document.createElement("div");
+            item.className = "source";
+
+            const question = document.createElement("div");
+            question.className = "source-title";
+            question.textContent = `问题：${record.question}`;
+
+            const answer = document.createElement("div");
+            answer.className = "source-text";
+            answer.textContent = record.answer;
+
+            item.append(question, answer);
+            historyList.appendChild(item);
+        }
+    } catch (error) {
+        historyList.textContent = `加载失败：${error.message}`;
+    } finally {
+        refreshHistoryButton.disabled = false;
+    }
+}
+
+refreshHistoryButton.addEventListener("click", loadHistory);
+
+// 页面打开时读取一次历史
+loadHistory();
+</script>
+</body>
+</html>

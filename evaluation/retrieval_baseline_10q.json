@@ -1,0 +1,171 @@
+{
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "chunking": "按非空行分段",
+  "top_k": 2,
+  "total_questions": 10,
+  "answerable_questions": 8,
+  "top1_hits": 6,
+  "top2_hits": 8,
+  "results": [
+    {
+      "id": 1,
+      "question": "周一到周五，青竹学习室几点关门？",
+      "answerable": true,
+      "expected_evidence": "青竹学习室周一至周五开放，开放时间为上午八点至晚上九点十五分。",
+      "retrieved_chunks": [
+        "青竹学习室周六开放时间为上午九点至下午五点，周日不开放。",
+        "青竹学习室周一至周五开放，开放时间为上午八点至晚上九点十五分。"
+      ],
+      "scores": [
+        0.8226,
+        0.7855
+      ],
+      "hit_at_1": false,
+      "hit_at_2": true
+    },
+    {
+      "id": 2,
+      "question": "借来的书还没看完，能不能多借几天？",
+      "answerable": true,
+      "expected_evidence": "每本图书可以续借一次，续借期限为七天。已被其他人预约的图书不能续借。",
+      "retrieved_chunks": [
+        "每本图书可以续借一次，续借期限为七天。已被其他人预约的图书不能续借。",
+        "每位学生最多借阅七本图书，借期为二十一天。"
+      ],
+      "scores": [
+        0.6664,
+        0.5826
+      ],
+      "hit_at_1": true,
+      "hit_at_2": true
+    },
+    {
+      "id": 3,
+      "question": "青竹学习室的联系电话是多少？",
+      "answerable": false,
+      "expected_evidence": null,
+      "retrieved_chunks": [
+        "青竹学习室周一至周五开放，开放时间为上午八点至晚上九点十五分。",
+        "青竹学习室周六开放时间为上午九点至下午五点，周日不开放。"
+      ],
+      "scores": [
+        0.4954,
+        0.4439
+      ],
+      "hit_at_1": null,
+      "hit_at_2": null
+    },
+    {
+      "id": 4,
+      "question": "星期天可以去学习室吗？",
+      "answerable": true,
+      "expected_evidence": "青竹学习室周六开放时间为上午九点至下午五点，周日不开放。",
+      "retrieved_chunks": [
+        "青竹学习室周六开放时间为上午九点至下午五点，周日不开放。",
+        "青竹学习室周一至周五开放，开放时间为上午八点至晚上九点十五分。"
+      ],
+      "scores": [
+        0.6645,
+        0.5984
+      ],
+      "hit_at_1": true,
+      "hit_at_2": true
+    },
+    {
+      "id": 5,
+      "question": "一个人最多能借几本书，要在多久内归还？",
+      "answerable": true,
+      "expected_evidence": "每位学生最多借阅七本图书，借期为二十一天。",
+      "retrieved_chunks": [
+        "每本图书可以续借一次，续借期限为七天。已被其他人预约的图书不能续借。",
+        "每位学生最多借阅七本图书，借期为二十一天。"
+      ],
+      "scores": [
+        0.7574,
+        0.7139
+      ],
+      "hit_at_1": false,
+      "hit_at_2": true
+    },
+    {
+      "id": 6,
+      "question": "我预约了座位，但过了二十分钟还没签到，会怎样？",
+      "answerable": true,
+      "expected_evidence": "预约座位后，超过十五分钟未签到，预约自动取消。",
+      "retrieved_chunks": [
+        "预约座位后，超过十五分钟未签到，预约自动取消。",
+        "遗失物品统一交到一楼服务台，失主可以在开放时间内前往认领。"
+      ],
+      "scores": [
+        0.6515,
+        0.3532
+      ],
+      "hit_at_1": true,
+      "hit_at_2": true
+    },
+    {
+      "id": 7,
+      "question": "能带午饭进去吃吗？带有盖子的水杯呢？",
+      "answerable": true,
+      "expected_evidence": "学习室内禁止饮食，可以携带有盖的饮水杯。",
+      "retrieved_chunks": [
+        "学习室内禁止饮食，可以携带有盖的饮水杯。",
+        "讨论室需要提前一天预约，每次使用时间最长为两小时。"
+      ],
+      "scores": [
+        0.4518,
+        0.2152
+      ],
+      "hit_at_1": true,
+      "hit_at_2": true
+    },
+    {
+      "id": 8,
+      "question": "我们明天要用讨论室，应该什么时候预约，最多能用多久？",
+      "answerable": true,
+      "expected_evidence": "讨论室需要提前一天预约，每次使用时间最长为两小时。",
+      "retrieved_chunks": [
+        "讨论室需要提前一天预约，每次使用时间最长为两小时。",
+        "青竹学习室周一至周五开放，开放时间为上午八点至晚上九点十五分。"
+      ],
+      "scores": [
+        0.7004,
+        0.5181
+      ],
+      "hit_at_1": true,
+      "hit_at_2": true
+    },
+    {
+      "id": 9,
+      "question": "我的东西丢了，应该到哪里找？",
+      "answerable": true,
+      "expected_evidence": "遗失物品统一交到一楼服务台，失主可以在开放时间内前往认领。",
+      "retrieved_chunks": [
+        "遗失物品统一交到一楼服务台，失主可以在开放时间内前往认领。",
+        "每本图书可以续借一次，续借期限为七天。已被其他人预约的图书不能续借。"
+      ],
+      "scores": [
+        0.2899,
+        0.0808
+      ],
+      "hit_at_1": true,
+      "hit_at_2": true
+    },
+    {
+      "id": 10,
+      "question": "借书逾期一天需要交多少钱？",
+      "answerable": false,
+      "expected_evidence": null,
+      "retrieved_chunks": [
+        "每位学生最多借阅七本图书，借期为二十一天。",
+        "每本图书可以续借一次，续借期限为七天。已被其他人预约的图书不能续借。"
+      ],
+      "scores": [
+        0.6685,
+        0.5654
+      ],
+      "hit_at_1": null,
+      "hit_at_2": null
+    }
+  ]
+}
